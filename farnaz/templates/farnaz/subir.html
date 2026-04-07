@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Subir Imagen - Proyecto Farnaz</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        button { cursor: pointer; background: #28a745; color: white; border: none; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Subir nueva imagen</h1>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar Imagen</button>
+    </form>
+
+    <hr>
+    <a href="/admin/">Ir al Panel de Administración</a>
+</div>
+<hr>
+<h2>Galería de Imágenes</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for img in imagenes %}
+        <div style="border: 1px solid #ccc; padding: 10px; border-radius: 8px; background: white;">
+            <h3>{{ img.titulo }}</h3>
+            <img src="{{ img.archivo.url }}" alt="{{ img.titulo }}" style="max-width: 200px; height: auto; display: block;">
+            <p><small>Subida el: {{ img.subido_el|date:"d/m/Y H:i" }}</small></p>
+        </div>
+    {% empty %}
+        <p>No hay imágenes subidas todavía.</p>
+    {% endfor %}
+</div>
+</body>
+</html>
